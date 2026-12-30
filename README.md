@@ -133,3 +133,22 @@ This project was developed for learning and demonstrating full-stack Java develo
 Aspiring Java Backend Developer
 
 GitHub: https://github.com/Pradyun2004
+
+
+
+## Application Screenshots
+
+### Login Page
+![Login Page](screenshots/login.png)
+
+### User Dashboard
+![Products](screenshots/products.png)
+
+### Shopping Cart
+![Shopping Cart](screenshots/cart.png)
+
+### Order History
+![Orders](screenshots/orders.png)
+
+### Admin Dashboard
+![Admin Dashboard](screenshots/admin-dashboard.png)
