@@ -141,6 +141,9 @@ GitHub: https://github.com/Pradyun2004
 ### Login Page
 ![Login Page](screenshots/login.png)
 
+### Registration Page
+![Registration Page](screenshots/register.png)
+
 ### User Dashboard
 ![Products](screenshots/products.png)
 
