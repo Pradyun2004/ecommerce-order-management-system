@@ -7,7 +7,7 @@ A full-stack e-commerce application built using Spring Boot, MySQL, Spring Secur
 ### User Module
 - User registration and login
 - Browse, search, and filter products
-- Shopping cart management
+- Shopping cart management 
 - Order placement and cancellation
 - Cash on Delivery and simulated online payments
 - Order history and status tracking
