@@ -1,0 +1,976 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ShopEase - E-Commerce</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <!-- ============================= -->
+    <!-- LOGIN AND REGISTRATION        -->
+    <!-- ============================= -->
+
+    <div class="auth-container">
+
+        <div class="brand">
+            <h1>ShopEase</h1>
+            <p>Your everyday shopping destination</p>
+        </div>
+
+        <!-- Login -->
+
+        <div class="auth-card" id="loginCard">
+
+            <h2>Welcome Back</h2>
+            <p>Login to your account</p>
+
+            <form id="loginForm">
+
+                <label for="loginUsername">Username</label>
+
+                <input type="text"
+                       id="loginUsername"
+                       placeholder="Enter username"
+                       autocomplete="username"
+                       required>
+
+                <label for="loginPassword">Password</label>
+
+                <input type="password"
+                       id="loginPassword"
+                       placeholder="Enter password"
+                       autocomplete="current-password"
+                       required>
+
+                <button type="submit">Login</button>
+
+            </form>
+
+            <p id="loginMessage" role="status"></p>
+
+            <p class="switch-text">
+                Don't have an account?
+                <a href="#" id="showRegister">Register</a>
+            </p>
+
+        </div>
+
+        <!-- Registration -->
+
+        <div class="auth-card hidden" id="registerCard">
+
+            <h2>Create Account</h2>
+            <p>Start your shopping journey</p>
+
+            <form id="registerForm">
+
+                <label for="registerUsername">Username</label>
+
+                <input type="text"
+                       id="registerUsername"
+                       placeholder="Enter username"
+                       autocomplete="username"
+                       required>
+
+                <label for="registerEmail">Email</label>
+
+                <input type="email"
+                       id="registerEmail"
+                       placeholder="Enter email"
+                       autocomplete="email"
+                       required>
+
+                <label for="registerPassword">Password</label>
+
+                <input type="password"
+                       id="registerPassword"
+                       placeholder="Minimum 8 characters"
+                       autocomplete="new-password"
+                       minlength="8"
+                       required>
+
+                <button type="submit">Register</button>
+
+            </form>
+
+            <p id="registerMessage" role="status"></p>
+
+            <p class="switch-text">
+                Already have an account?
+                <a href="#" id="showLogin">Login</a>
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ============================= -->
+    <!-- USER DASHBOARD                -->
+    <!-- ============================= -->
+
+    <div id="userDashboard" class="hidden">
+
+        <!-- Navigation -->
+
+        <nav class="navbar">
+
+            <h2>ShopEase</h2>
+
+            <div class="nav-links">
+
+                <button id="productsBtn">Products</button>
+
+                <button id="cartBtn">Cart</button>
+
+                <button id="ordersBtn">My Orders</button>
+
+                <button id="logoutBtn">Logout</button>
+
+            </div>
+
+        </nav>
+
+        <main class="dashboard-container">
+
+
+            <!-- ============================= -->
+            <!-- PRODUCTS SECTION              -->
+            <!-- ============================= -->
+
+            <section id="productsSection">
+
+                <div class="welcome-section">
+
+                    <h1 id="welcomeMessage">Welcome!</h1>
+
+                    <p>Discover your favourite products</p>
+
+                </div>
+
+                <div class="filter-section">
+
+                    <input type="text"
+                           id="productSearch"
+                           placeholder="Search products..."
+                           aria-label="Search products">
+
+                    <select id="categoryFilter"
+                            aria-label="Filter by category">
+
+                        <option value="all">
+                            All Categories
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <h2 class="section-title">Our Products</h2>
+
+                <p id="productMessage" role="status"></p>
+
+                <div id="productGrid" class="product-grid"></div>
+
+            </section>
+
+
+            <!-- ============================= -->
+            <!-- SHOPPING CART                 -->
+            <!-- ============================= -->
+
+            <section id="cartSection" class="hidden">
+
+                <h2>My Shopping Cart</h2>
+
+                <p id="cartMessage" role="status"></p>
+
+                <div class="cart-layout">
+
+                    <div id="cartItems"></div>
+
+                    <div class="cart-summary">
+
+                        <h3>Order Summary</h3>
+
+                        <div class="summary-row">
+
+                            <span>Total Items</span>
+
+                            <span id="cartTotalItems">0</span>
+
+                        </div>
+
+                        <div class="summary-row">
+
+                            <span>Subtotal</span>
+
+                            <span id="cartSubtotal">₹0</span>
+
+                        </div>
+
+                        <div class="summary-row">
+
+                            <span>Delivery</span>
+
+                            <span class="free-delivery">FREE</span>
+
+                        </div>
+
+                        <hr>
+
+                        <div class="summary-row total-row">
+
+                            <span>Total Amount</span>
+
+                            <span id="cartTotalAmount">₹0</span>
+
+                        </div>
+
+                        <button id="placeOrderBtn" disabled>
+                            Place Order
+                        </button>
+
+                        <button id="clearCartBtn"
+                                class="clear-cart-btn"
+                                disabled>
+                            Clear Cart
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ============================= -->
+            <!-- PAYMENT SECTION               -->
+            <!-- ============================= -->
+
+            <section id="paymentSection" class="hidden">
+
+                <h2 class="section-title">Complete Your Payment</h2>
+
+                <p id="paymentMessage" role="status"></p>
+
+                <div class="payment-layout">
+
+                    <div class="payment-card">
+
+                        <h3>Order Details</h3>
+
+                        <div class="summary-row">
+
+                            <span>Order ID</span>
+
+                            <strong id="paymentOrderId">-</strong>
+
+                        </div>
+
+                        <div class="summary-row">
+
+                            <span>Amount Payable</span>
+
+                            <strong id="paymentAmount">₹0</strong>
+
+                        </div>
+
+                        <hr>
+
+                        <h3>Select Payment Method</h3>
+
+                        <label class="payment-option">
+
+                            <input type="radio"
+                                   name="paymentMethod"
+                                   value="COD"
+                                   checked>
+
+                            <div>
+
+                                <strong>Cash on Delivery</strong>
+
+                                <p>Pay when your order arrives</p>
+
+                            </div>
+
+                        </label>
+
+                        <label class="payment-option">
+
+                            <input type="radio"
+                                   name="paymentMethod"
+                                   value="ONLINE">
+
+                            <div>
+
+                                <strong>Online Payment</strong>
+
+                                <p>Simulated QR payment</p>
+
+                            </div>
+
+                        </label>
+
+
+                        <!-- Simulated QR Payment -->
+
+                        <div id="qrPaymentBox"
+                             class="qr-payment-box hidden">
+
+                            <h3>Demo QR Payment</h3>
+
+                            <div id="qrCode"
+                                 class="qr-code"
+                                 aria-label="Non-scannable demo QR">
+
+                                <svg viewBox="0 0 100 100"
+                                     width="180"
+                                     height="180"
+                                     role="img"
+                                     aria-label="Decorative demo QR pattern">
+
+                                    <rect width="100"
+                                          height="100"
+                                          fill="white"/>
+
+                                    <g fill="#111827">
+
+                                        <rect x="5" y="5"
+                                              width="30" height="30"/>
+
+                                        <rect x="65" y="5"
+                                              width="30" height="30"/>
+
+                                        <rect x="5" y="65"
+                                              width="30" height="30"/>
+
+                                        <rect x="42" y="8"
+                                              width="8" height="15"/>
+
+                                        <rect x="52" y="30"
+                                              width="10" height="20"/>
+
+                                        <rect x="10" y="45"
+                                              width="15" height="10"/>
+
+                                        <rect x="32" y="42"
+                                              width="12" height="18"/>
+
+                                        <rect x="70" y="45"
+                                              width="22" height="10"/>
+
+                                        <rect x="45" y="65"
+                                              width="12" height="25"/>
+
+                                        <rect x="65" y="65"
+                                              width="15" height="15"/>
+
+                                        <rect x="82" y="82"
+                                              width="12" height="12"/>
+
+                                    </g>
+
+                                    <g fill="white">
+
+                                        <rect x="10" y="10"
+                                              width="20" height="20"/>
+
+                                        <rect x="70" y="10"
+                                              width="20" height="20"/>
+
+                                        <rect x="10" y="70"
+                                              width="20" height="20"/>
+
+                                    </g>
+
+                                    <g fill="#111827">
+
+                                        <rect x="15" y="15"
+                                              width="10" height="10"/>
+
+                                        <rect x="75" y="15"
+                                              width="10" height="10"/>
+
+                                        <rect x="15" y="75"
+                                              width="10" height="10"/>
+
+                                    </g>
+
+                                </svg>
+
+                            </div>
+
+                            <strong>DEMO ONLY</strong>
+
+                            <p>
+                                This is a simulated payment.
+                                No real money will be transferred.
+                            </p>
+
+                        </div>
+
+                        <button id="confirmPaymentBtn" disabled>
+                            Confirm Payment
+                        </button>
+
+                        <button id="backToOrdersBtn"
+                                class="secondary-btn">
+
+                            View My Orders
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ============================= -->
+            <!-- MY ORDERS                     -->
+            <!-- ============================= -->
+
+            <section id="ordersSection" class="hidden">
+
+                <div class="section-header">
+
+                    <h2>My Orders</h2>
+
+                    <button id="refreshOrdersBtn">
+                        Refresh
+                    </button>
+
+                </div>
+
+                <p id="ordersMessage" role="status"></p>
+
+                <div id="orderItems" class="orders-list"></div>
+
+            </section>
+
+
+            <!-- ============================= -->
+            <!-- ORDER DETAILS                 -->
+            <!-- ============================= -->
+
+            <section id="orderDetailsSection" class="hidden">
+
+                <div class="section-header">
+
+                    <h2>Order Details</h2>
+
+                    <button id="backToMyOrdersBtn"
+                            class="secondary-btn">
+
+                        Back to Orders
+
+                    </button>
+
+                </div>
+
+                <p id="orderDetailsMessage" role="status"></p>
+
+                <div class="details-card">
+
+                    <div id="orderDetailsInfo"></div>
+
+                </div>
+
+                <h3 class="section-title">Ordered Products</h3>
+
+                <div id="orderDetailsItems"></div>
+
+                <h3 class="section-title">Payment Information</h3>
+
+                <div id="orderPaymentInfo"
+                     class="details-card"></div>
+
+                <div id="orderDetailsActions"
+                     class="action-buttons"></div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- ============================= -->
+    <!-- ADMIN DASHBOARD               -->
+    <!-- ============================= -->
+
+    <div id="adminDashboard" class="hidden">
+
+        <nav class="navbar admin-navbar">
+
+            <h2>ShopEase Admin</h2>
+
+            <div class="nav-links">
+
+                <button id="adminHomeBtn">Dashboard</button>
+
+                <button id="adminCategoriesBtn">Categories</button>
+
+                <button id="adminProductsBtn">Products</button>
+
+                <button id="adminOrdersBtn">Orders</button>
+
+                <button id="adminPaymentsBtn">Payments</button>
+
+                <button id="adminLogoutBtn">Logout</button>
+
+            </div>
+
+        </nav>
+
+        <main class="dashboard-container">
+
+
+            <!-- ============================= -->
+            <!-- ADMIN HOME                    -->
+            <!-- ============================= -->
+
+            <section id="adminHomeSection">
+
+                <div class="welcome-section">
+
+                    <h1 id="adminWelcomeMessage">
+                        Welcome, Admin!
+                    </h1>
+
+                    <p>Manage your e-commerce store</p>
+
+                </div>
+
+                <p id="adminHomeMessage" role="status"></p>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+
+                        <span>Total Categories</span>
+
+                        <h2 id="totalCategories">-</h2>
+
+                    </div>
+
+                    <div class="stat-card">
+
+                        <span>Total Products</span>
+
+                        <h2 id="totalProducts">-</h2>
+
+                    </div>
+
+                    <div class="stat-card">
+
+                        <span>Total Orders</span>
+
+                        <h2 id="totalOrders">-</h2>
+
+                    </div>
+
+                    <div class="stat-card">
+
+                        <span>Total Payments</span>
+
+                        <h2 id="totalPayments">-</h2>
+
+                    </div>
+
+                    <div class="stat-card">
+
+                        <span>Successful Payment Amount</span>
+
+                        <h2 id="totalRevenue">-</h2>
+
+                    </div>
+
+                    <div class="stat-card">
+
+                        <span>Pending Orders</span>
+
+                        <h2 id="pendingOrders">-</h2>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ============================= -->
+            <!-- CATEGORY MANAGEMENT           -->
+            <!-- ============================= -->
+
+            <section id="adminCategoriesSection" class="hidden">
+
+                <h2 class="section-title">Manage Categories</h2>
+
+                <p id="adminCategoryMessage" role="status"></p>
+
+                <div class="management-card">
+
+                    <h3 id="categoryFormTitle">Add Category</h3>
+
+                    <form id="categoryForm">
+
+                        <input type="hidden" id="categoryId">
+
+                        <label for="categoryName">
+                            Category Name
+                        </label>
+
+                        <input type="text"
+                               id="categoryName"
+                               placeholder="Enter category name"
+                               required>
+
+                        <label for="categoryDescription">
+                            Description
+                        </label>
+
+                        <textarea id="categoryDescription"
+                                  placeholder="Enter description"
+                                  rows="3"></textarea>
+
+                        <div class="action-buttons">
+
+                            <button type="submit"
+                                    id="saveCategoryBtn">
+
+                                Add Category
+
+                            </button>
+
+                            <button type="button"
+                                    id="cancelCategoryEditBtn"
+                                    class="secondary-btn hidden">
+
+                                Cancel Edit
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <h3 class="section-title">All Categories</h3>
+
+                <div class="table-container">
+
+                    <table class="data-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Description</th>
+                                <th>Actions</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="adminCategoryTable"></tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- ============================= -->
+            <!-- PRODUCT MANAGEMENT            -->
+            <!-- ============================= -->
+
+            <section id="adminProductsSection" class="hidden">
+
+                <h2 class="section-title">Manage Products</h2>
+
+                <p id="adminProductMessage" role="status"></p>
+
+                <div class="management-card">
+
+                    <h3 id="productFormTitle">Add Product</h3>
+
+                    <form id="productForm">
+
+                        <input type="hidden" id="productId">
+
+                        <label for="productName">
+                            Product Name
+                        </label>
+
+                        <input type="text"
+                               id="productName"
+                               placeholder="Enter product name"
+                               required>
+
+                        <label for="productDescription">
+                            Description
+                        </label>
+
+                        <textarea id="productDescription"
+                                  placeholder="Enter product description"
+                                  rows="3"></textarea>
+
+                        <label for="productPrice">Price (₹)</label>
+
+                        <input type="number"
+                               id="productPrice"
+                               min="0.01"
+                               step="0.01"
+                               placeholder="Enter price"
+                               required>
+
+                        <label for="productStock">Stock</label>
+
+                        <input type="number"
+                               id="productStock"
+                               min="0"
+                               step="1"
+                               placeholder="Available quantity"
+                               required>
+
+                        <label for="productCategory">
+                            Category
+                        </label>
+
+                        <select id="productCategory" required>
+
+                            <option value="">
+                                Select Category
+                            </option>
+
+                        </select>
+
+                        <div class="action-buttons">
+
+                            <button type="submit"
+                                    id="saveProductBtn">
+
+                                Add Product
+
+                            </button>
+
+                            <button type="button"
+                                    id="cancelProductEditBtn"
+                                    class="secondary-btn hidden">
+
+                                Cancel Edit
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <h3 class="section-title">All Products</h3>
+
+                <div class="table-container">
+
+                    <table class="data-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Actions</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="adminProductTable"></tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- ============================= -->
+            <!-- ADMIN ORDER MANAGEMENT        -->
+            <!-- ============================= -->
+
+            <section id="adminOrdersSection" class="hidden">
+
+                <div class="section-header">
+
+                    <h2>Manage Orders</h2>
+
+                    <button id="refreshAdminOrdersBtn">
+                        Refresh
+                    </button>
+
+                </div>
+
+                <p id="adminOrderMessage" role="status"></p>
+
+                <div class="filter-section">
+
+                    <select id="adminOrderFilter"
+                            aria-label="Filter orders by status">
+
+                        <option value="all">All Orders</option>
+
+                        <option value="PLACED">Placed</option>
+
+                        <option value="SHIPPED">Shipped</option>
+
+                        <option value="DELIVERED">Delivered</option>
+
+                        <option value="CANCELLED">Cancelled</option>
+
+                    </select>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table class="data-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Amount</th>
+                                <th>Order Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="adminOrderTable"></tbody>
+
+                    </table>
+
+                </div>
+
+                <div id="adminOrderDetails"
+                     class="details-card hidden">
+
+                    <div class="section-header">
+
+                        <h3>Order Details</h3>
+
+                        <button id="closeAdminOrderDetailsBtn"
+                                class="secondary-btn">
+
+                            Close
+
+                        </button>
+
+                    </div>
+
+                    <div id="adminOrderDetailsContent"></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ============================= -->
+            <!-- ADMIN PAYMENT MANAGEMENT      -->
+            <!-- ============================= -->
+
+            <section id="adminPaymentsSection" class="hidden">
+
+                <div class="section-header">
+
+                    <h2>Manage Payments</h2>
+
+                    <button id="refreshAdminPaymentsBtn">
+                        Refresh
+                    </button>
+
+                </div>
+
+                <p id="adminPaymentMessage" role="status"></p>
+
+                <div class="filter-section">
+
+                    <select id="adminPaymentFilter"
+                            aria-label="Filter payments by status">
+
+                        <option value="all">All Payments</option>
+
+                        <option value="PENDING">Pending</option>
+
+                        <option value="SUCCESS">Success</option>
+
+                        <option value="CANCELLED">Cancelled</option>
+
+                    </select>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table class="data-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Payment ID</th>
+                                <th>Order ID</th>
+                                <th>Amount</th>
+                                <th>Method</th>
+                                <th>Status</th>
+                                <th>Transaction ID</th>
+                                <th>Payment Date</th>
+                                <th>Actions</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="adminPaymentTable"></tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- JavaScript -->	
+
+    <script src="/js/app.js"></script>
+
+</body>
+
+</html>
